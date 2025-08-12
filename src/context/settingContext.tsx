@@ -21,7 +21,7 @@ interface SettingContextType {
 
 export const SettingContext = createContext<SettingContextType>({
   settings: {
-    workEndTime: "18:00",
+    workEndTime: "21:00",
     dailyWorkTimes: {},
     salaryDay: 15,
     weekendType: "double",
@@ -33,7 +33,7 @@ export const SettingContext = createContext<SettingContextType>({
 
 // 默认设置
 const defaultSettings = {
-  workEndTime: "18:00", // 默认下班时间
+  workEndTime: "21:00", // 默认下班时间
   dailyWorkTimes: {}, // 每日自定义下班时间
   salaryDay: 15, // 发工资日期（每月15号）
   weekendType: "double", // 双休：double，单休：single

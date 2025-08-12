@@ -30,13 +30,13 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
     if (visible && settings) {
       const dailyTimes = {}
       for (let i = 1; i <= 7; i++) {
-        const timeStr =
-          settings.dailyWorkTimes[i.toString()] || settings.workEndTime
-        dailyTimes[`day${i}`] = dayjs(timeStr, "HH:mm")
+        const timeStr = settings.dailyWorkTimes[i.toString()]
+        if (timeStr) {
+          dailyTimes[`day${i}`] = dayjs(timeStr, "HH:mm")
+        }
       }
 
       form.setFieldsValue({
-        workEndTime: dayjs(settings.workEndTime, "HH:mm"),
         salaryDay: settings.salaryDay,
         weekendType: settings.weekendType,
         singleRestDay: settings.singleRestDay,
@@ -58,7 +58,6 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
       }
 
       const newSettings = {
-        workEndTime: values.workEndTime.format("HH:mm"),
         dailyWorkTimes,
         salaryDay: values.salaryDay,
         weekendType: values.weekendType,
@@ -105,22 +104,10 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         form={form}
         layout="vertical"
         initialValues={{
-          workEndTime: dayjs("21:00", "HH:mm"),
           salaryDay: 15,
           weekendType: "single",
           singleRestDay: 0
         }}>
-        <Form.Item
-          label="默认下班时间"
-          name="workEndTime"
-          rules={[{ required: true, message: "请选择默认下班时间" }]}>
-          <TimePicker
-            format="HH:mm"
-            placeholder="选择默认下班时间"
-            style={{ width: "100%" }}
-          />
-        </Form.Item>
-
         <Form.Item
           label="休息制度"
           name="weekendType"
@@ -144,7 +131,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         </Form.Item>
 
         <Divider orientation="left">
-          <Text type="secondary">每日自定义下班时间</Text>
+          <Text type="secondary">每日下班时间设置</Text>
         </Divider>
 
         <Form.Item noStyle dependencies={["weekendType"]}>
@@ -178,12 +165,12 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
                     key={day}
                     label={label}
                     name={`day${day}`}
+                    rules={[{ required: true, message: `请设置${label}的下班时间` }]}
                     style={{ marginBottom: 8 }}>
                     <TimePicker
                       format="HH:mm"
-                      placeholder={`${label}下班时间（留空使用默认时间）`}
+                      placeholder={`请选择${label}下班时间`}
                       style={{ width: "100%" }}
-                      allowClear
                     />
                   </Form.Item>
                 ))}
