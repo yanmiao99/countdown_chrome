@@ -105,9 +105,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         form={form}
         layout="vertical"
         initialValues={{
-          workEndTime: dayjs("18:00", "HH:mm"),
+          workEndTime: dayjs("21:00", "HH:mm"),
           salaryDay: 15,
-          weekendType: "double",
+          weekendType: "single",
           singleRestDay: 0
         }}>
         <Form.Item
@@ -190,22 +190,6 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
               </Space>
             )
           }}
-        </Form.Item>
-
-        <Form.Item
-          label="单休日（仅单休时有效）"
-          name="singleRestDay"
-          style={{
-            display:
-              form.getFieldValue("weekendType") === "single" ? "block" : "none"
-          }}>
-          <Select placeholder="请选择休息日">
-            {weekDayOptions.map((option) => (
-              <Select.Option key={option.value} value={option.value}>
-                {option.label}
-              </Select.Option>
-            ))}
-          </Select>
         </Form.Item>
       </Form>
     </Modal>
