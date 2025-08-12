@@ -61,34 +61,15 @@ const CountdownDisplay: React.FC<CountdownDisplayProps> = ({
     const [hour, minute] = todayEndTime.split(":").map(Number)
     const workEndTime = currentTime.clone().hour(hour).minute(minute).second(0)
 
-    // 如果已经过了下班时间，计算明天的下班时间
-    let targetTime = workEndTime
-    let isNextDay = false
-
+    // 如果已经过了下班时间，返回已下班状态
     if (currentTime.isAfter(workEndTime)) {
-      // 获取明天的下班时间
-      const tomorrowDay =
-        currentTime.add(1, "day").day() === 0
-          ? 7
-          : currentTime.add(1, "day").day()
-      const tomorrowEndTime =
-        settings.dailyWorkTimes[tomorrowDay.toString()] || settings.workEndTime
-      const [tomorrowHour, tomorrowMinute] = tomorrowEndTime
-        .split(":")
-        .map(Number)
-      targetTime = currentTime
-        .clone()
-        .add(1, "day")
-        .hour(tomorrowHour)
-        .minute(tomorrowMinute)
-        .second(0)
-      isNextDay = true
+      return { isOffWork: true }
     }
 
-    const diff = targetTime.diff(currentTime)
+    const diff = workEndTime.diff(currentTime)
 
     if (diff <= 0) {
-      return { hours: 0, minutes: 0, seconds: 0, isNextDay: false }
+      return { isOffWork: true }
     }
 
     const duration = dayjs.duration(diff)
@@ -96,7 +77,7 @@ const CountdownDisplay: React.FC<CountdownDisplayProps> = ({
       hours: Math.floor(duration.asHours()),
       minutes: duration.minutes(),
       seconds: duration.seconds(),
-      isNextDay
+      isOffWork: false
     }
   }
 
@@ -197,7 +178,13 @@ const CountdownDisplay: React.FC<CountdownDisplayProps> = ({
         {/* 距离下班 */}
         <div className="countdown-card">
           <div className="card-title">距离下班</div>
-          {workEndCountdown ? (
+          {workEndCountdown && workEndCountdown.isOffWork ? (
+            <div className="time-row">
+              <span className="off-work-message">
+                已经下班了，好好享受生活吧
+              </span>
+            </div>
+          ) : workEndCountdown ? (
             <div className="time-row">
               <span className="time-number">{workEndCountdown.hours}</span>
               <span className="time-unit">时</span>
@@ -223,11 +210,15 @@ const CountdownDisplay: React.FC<CountdownDisplayProps> = ({
             <span className="time-number">{weekendInfo.weekendDays}</span>
             <span className="time-unit">天</span>
             <span className="time-number">
-              {workEndCountdown ? workEndCountdown.hours : 0}
+              {workEndCountdown && !workEndCountdown.isOffWork
+                ? workEndCountdown.hours
+                : 0}
             </span>
             <span className="time-unit">时</span>
             <span className="time-number">
-              {workEndCountdown ? workEndCountdown.minutes : 0}
+              {workEndCountdown && !workEndCountdown.isOffWork
+                ? workEndCountdown.minutes
+                : 0}
             </span>
             <span className="time-unit">分</span>
           </div>
