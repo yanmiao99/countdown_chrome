@@ -7,6 +7,7 @@ import {
   Modal,
   Select,
   Space,
+  Switch,
   TimePicker,
   Typography
 } from "antd"
@@ -40,6 +41,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         salaryDay: settings.salaryDay,
         weekendType: settings.weekendType,
         singleRestDay: settings.singleRestDay,
+        healthReminderEnabled: settings.healthReminderEnabled,
         ...dailyTimes
       })
     }
@@ -61,7 +63,8 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         dailyWorkTimes,
         salaryDay: values.salaryDay,
         weekendType: values.weekendType,
-        singleRestDay: values.singleRestDay
+        singleRestDay: values.singleRestDay,
+        healthReminderEnabled: values.healthReminderEnabled
       }
 
       const success = await saveSetting(newSettings)
@@ -106,7 +109,13 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         initialValues={{
           salaryDay: 15,
           weekendType: "single",
-          singleRestDay: 0
+          singleRestDay: 0,
+          day1: dayjs("21:00", "HH:mm"), // 周一
+          day2: dayjs("21:00", "HH:mm"), // 周二
+          day3: dayjs("18:00", "HH:mm"), // 周三
+          day4: dayjs("21:00", "HH:mm"), // 周四
+          day5: dayjs("21:00", "HH:mm"), // 周五
+          day6: dayjs("17:30", "HH:mm") // 周六
         }}>
         <Form.Item
           label="休息制度"
@@ -129,6 +138,31 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
             style={{ width: "100%" }}
           />
         </Form.Item>
+
+        <Form.Item
+          label="健康提醒"
+          name="healthReminderEnabled"
+          valuePropName="checked"
+          extra="开启后将在工作时间每小时提醒您喝水和活动">
+          <Switch />
+        </Form.Item>
+
+        <Button
+          size="small"
+          type="primary"
+          onClick={() => {
+            // 发送消息到content script测试弹窗
+            chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+              if (tabs[0]?.id) {
+                chrome.tabs.sendMessage(tabs[0].id, {
+                  type: "TEST_HEALTH_REMINDER"
+                })
+              }
+            })
+            message.success("测试提醒已发送！")
+          }}>
+          测试提醒
+        </Button>
 
         <Divider orientation="left">
           <Text type="secondary">每日下班时间设置</Text>
@@ -165,7 +199,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
                     key={day}
                     label={label}
                     name={`day${day}`}
-                    rules={[{ required: true, message: `请设置${label}的下班时间` }]}
+                    rules={[
+                      { required: true, message: `请设置${label}的下班时间` }
+                    ]}
                     style={{ marginBottom: 8 }}>
                     <TimePicker
                       format="HH:mm"

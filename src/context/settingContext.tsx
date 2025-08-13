@@ -11,6 +11,7 @@ interface Settings {
   salaryDay: number
   weekendType: string
   singleRestDay: number
+  healthReminderEnabled: boolean // 健康提醒开关
 }
 
 interface SettingContextType {
@@ -25,7 +26,8 @@ export const SettingContext = createContext<SettingContextType>({
     dailyWorkTimes: {},
     salaryDay: 15,
     weekendType: "double",
-    singleRestDay: 0
+    singleRestDay: 0,
+    healthReminderEnabled: true
   },
   saveSetting: async () => false,
   getSetting: async () => {}
@@ -37,7 +39,8 @@ const defaultSettings = {
   dailyWorkTimes: {}, // 每日自定义下班时间
   salaryDay: 15, // 发工资日期（每月15号）
   weekendType: "double", // 双休：double，单休：single
-  singleRestDay: 0 // 单休时的休息日（0=周日，1=周一...6=周六）
+  singleRestDay: 0, // 单休时的休息日（0=周日，1=周一...6=周六）
+  healthReminderEnabled: true // 健康提醒开关，默认开启
 }
 
 export const SettingProvider = ({ children }) => {
