@@ -24,8 +24,8 @@ export const SettingContext = createContext<SettingContextType>({
   settings: {
     workEndTime: "21:00",
     dailyWorkTimes: {},
-    salaryDay: 15,
-    weekendType: "double",
+    salaryDay: 10,
+    weekendType: "single",
     singleRestDay: 0,
     healthReminderEnabled: true
   },
@@ -37,8 +37,8 @@ export const SettingContext = createContext<SettingContextType>({
 const defaultSettings = {
   workEndTime: "21:00", // 默认下班时间
   dailyWorkTimes: {}, // 每日自定义下班时间
-  salaryDay: 15, // 发工资日期（每月15号）
-  weekendType: "double", // 双休：double，单休：single
+  salaryDay: 10, // 发工资日期（每月15号）
+  weekendType: "single", // 双休：double，单休：single
   singleRestDay: 0, // 单休时的休息日（0=周日，1=周一...6=周六）
   healthReminderEnabled: true // 健康提醒开关，默认开启
 }
