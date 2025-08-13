@@ -107,15 +107,15 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         form={form}
         layout="vertical"
         initialValues={{
-          salaryDay: 15,
+          salaryDay: 10,
           weekendType: "single",
           singleRestDay: 0,
           day1: dayjs("21:00", "HH:mm"), // 周一
           day2: dayjs("21:00", "HH:mm"), // 周二
-          day3: dayjs("18:00", "HH:mm"), // 周三
+          day3: dayjs("21:00", "HH:mm"), // 周四
           day4: dayjs("21:00", "HH:mm"), // 周四
           day5: dayjs("21:00", "HH:mm"), // 周五
-          day6: dayjs("17:30", "HH:mm") // 周六
+          day6: dayjs("21:00", "HH:mm") // 周四
         }}>
         <Form.Item
           label="休息制度"
@@ -153,7 +153,10 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
           onClick={async () => {
             try {
               // 发送消息到content script测试弹窗
-              const tabs = await chrome.tabs.query({ active: true, currentWindow: true })
+              const tabs = await chrome.tabs.query({
+                active: true,
+                currentWindow: true
+              })
               if (tabs[0]?.id) {
                 await chrome.tabs.sendMessage(tabs[0].id, {
                   type: "TEST_HEALTH_REMINDER"
