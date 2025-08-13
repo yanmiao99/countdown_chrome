@@ -92,11 +92,17 @@ const HealthReminderWindow = () => {
   const showReminder = () => {
     setIsVisible(true)
 
-    // 30秒后自动关闭
+    // // 30秒后自动关闭
+    // const timer = setTimeout(() => {
+    //   setIsVisible(false)
+    //   setAutoCloseTimer(null)
+    // }, 30000)
+
+    // 3分钟后自动关闭
     const timer = setTimeout(() => {
       setIsVisible(false)
       setAutoCloseTimer(null)
-    }, 30000)
+    }, 300000)
 
     setAutoCloseTimer(timer)
   }
@@ -248,7 +254,7 @@ const HealthReminderWindow = () => {
               opacity: 0.7,
               textAlign: "center"
             }}>
-            💡 此提醒将在30秒后自动关闭
+            💡 此提醒将在3分钟后自动关闭
           </div>
         </div>
       </StyleProvider>
