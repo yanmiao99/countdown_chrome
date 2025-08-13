@@ -103,17 +103,20 @@ const HealthReminderWindow = () => {
 
   useEffect(() => {
     getSettings()
-    
+
     // 监听来自popup的测试消息
     const messageListener = (message, sender, sendResponse) => {
-      if (message.type === 'TEST_HEALTH_REMINDER') {
+      console.log("Content script received message:", message)
+      if (message.type === "TEST_HEALTH_REMINDER") {
+        console.log("Showing health reminder...")
         showReminder()
-        sendResponse({success: true})
+        sendResponse({ success: true })
+        return true // 保持消息通道开放
       }
     }
-    
+
     chrome.runtime.onMessage.addListener(messageListener)
-    
+
     return () => {
       chrome.runtime.onMessage.removeListener(messageListener)
     }
@@ -143,16 +146,17 @@ const HealthReminderWindow = () => {
         <div
           style={{
             position: "fixed",
-            top: "50%",
+            bottom: "20%",
             right: "-320px",
             transform: "translateY(-50%)",
             zIndex: 10000,
             width: "300px",
-            background: "linear-gradient(135deg, #fef7f0 0%, #fdf2f8 50%, #fce7f3 100%)",
+            background:
+              "linear-gradient(135deg, #fef7f0 0%, #fdf2f8 50%, #fce7f3 100%)",
             borderRadius: "16px 0 0 16px",
             padding: "24px",
             boxShadow: "-4px 0 20px rgba(251, 207, 232, 0.15)",
-             border: "1px solid rgba(251, 207, 232, 0.2)",
+            border: "1px solid rgba(251, 207, 232, 0.2)",
             borderRight: "none",
             fontFamily:
               "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -181,7 +185,7 @@ const HealthReminderWindow = () => {
               right: "12px",
               border: "none",
               background: "rgba(251, 207, 232, 0.1)",
-               color: "#be185d",
+              color: "#be185d",
               borderRadius: "50%",
               width: "32px",
               height: "32px",
@@ -191,13 +195,13 @@ const HealthReminderWindow = () => {
               transition: "all 0.2s ease"
             }}
             onMouseEnter={(e) => {
-               e.currentTarget.style.background = "rgba(251, 207, 232, 0.2)"
-               e.currentTarget.style.transform = "scale(1.1)"
-             }}
-             onMouseLeave={(e) => {
-               e.currentTarget.style.background = "rgba(251, 207, 232, 0.1)"
-               e.currentTarget.style.transform = "scale(1)"
-             }}
+              e.currentTarget.style.background = "rgba(251, 207, 232, 0.2)"
+              e.currentTarget.style.transform = "scale(1.1)"
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "rgba(251, 207, 232, 0.1)"
+              e.currentTarget.style.transform = "scale(1)"
+            }}
           />
 
           <div
@@ -209,15 +213,15 @@ const HealthReminderWindow = () => {
             <HeartOutlined
               style={{
                 fontSize: "24px",
-                 color: "#be185d",
+                color: "#be185d",
                 marginRight: "12px"
               }}
             />
             <span
               style={{
                 fontSize: "18px",
-                 fontWeight: "600",
-                 color: "#be185d"
+                fontWeight: "600",
+                color: "#be185d"
               }}>
               健康提醒
             </span>

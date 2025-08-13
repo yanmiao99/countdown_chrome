@@ -150,16 +150,22 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ visible, onClose }) => {
         <Button
           size="small"
           type="primary"
-          onClick={() => {
-            // 发送消息到content script测试弹窗
-            chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+          onClick={async () => {
+            try {
+              // 发送消息到content script测试弹窗
+              const tabs = await chrome.tabs.query({ active: true, currentWindow: true })
               if (tabs[0]?.id) {
-                chrome.tabs.sendMessage(tabs[0].id, {
+                await chrome.tabs.sendMessage(tabs[0].id, {
                   type: "TEST_HEALTH_REMINDER"
                 })
+                message.success("测试提醒已发送！")
+              } else {
+                message.error("无法找到当前标签页")
               }
-            })
-            message.success("测试提醒已发送！")
+            } catch (error) {
+              console.error("发送测试消息失败:", error)
+              message.error("发送测试消息失败，请确保在网页中打开扩展")
+            }
           }}>
           测试提醒
         </Button>
